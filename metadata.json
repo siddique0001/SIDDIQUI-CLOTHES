@@ -1,0 +1,6 @@
+{
+  "name": "Siddique Clothes",
+  "description": "Premium clothing storefront and real-time inventory management dashboard with Nepal delivery selection and bespoke AI Outfit stylist recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

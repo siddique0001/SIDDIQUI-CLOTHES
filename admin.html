@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddique Clothes - Control Tower (Admin)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .display-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-blue-100/80 backdrop-blur-md bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center gap-3">
+          <div class="bg-blue-600 text-white p-2 rounded-lg flex items-center justify-center shadow-md shadow-blue-200">
+            <!-- ShoppingBag Icon -->
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tight text-blue-950 display-font">
+              SIDDIQUE <span class="text-blue-600 font-medium">CLOTHES</span>
+            </h1>
+            <p class="text-[10px] text-blue-500 tracking-wider uppercase font-mono leading-none font-semibold">
+              Control Tower Dashboard
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-100">
+            <span class="h-1.5 w-1.5 rounded-full bg-green-500 mr-1.5 animate-pulse"></span>
+            Firebase Live Connected
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- Sub-Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-blue-50 pb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-blue-950 tracking-tight display-font">
+          Storefront <span class="text-blue-600 font-medium">Control Desk</span>
+        </h2>
+        <p class="text-xs text-blue-500 font-medium mt-0.5">
+          Real-time shop configuration, low stock alerts, & Nepal order fulfillment
+        </p>
+      </div>
+
+      <!-- Tab Switchers -->
+      <div class="flex bg-blue-50/70 p-1 rounded-xl border border-blue-100 shadow-sm w-full md:w-auto overflow-x-auto">
+        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 bg-white text-blue-600 shadow-sm whitespace-nowrap flex-1 md:flex-none">
+          Dashboard
+        </button>
+        <button onclick="switchTab('upload')" id="tab-upload" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 text-blue-900/60 hover:text-blue-600 whitespace-nowrap flex-1 md:flex-none">
+          Upload Outfit
+        </button>
+        <button onclick="switchTab('inventory')" id="tab-inventory" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 text-blue-900/60 hover:text-blue-600 whitespace-nowrap flex-1 md:flex-none">
+          Inventory
+        </button>
+        <button onclick="switchTab('orders')" id="tab-orders" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 text-blue-900/60 hover:text-blue-600 whitespace-nowrap flex-1 md:flex-none">
+          Orders Feed
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="section-dashboard" class="space-y-8">
+      
+      <!-- Real-time statistics counters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Sales -->
+        <div class="bg-white border border-blue-50 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Total Sales Revenue</span>
+            <span id="stat-revenue" class="text-lg font-extrabold text-blue-950">Rs. 0</span>
+          </div>
+        </div>
+        <!-- Orders -->
+        <div class="bg-white border border-blue-50 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Customer Orders</span>
+            <span id="stat-orders" class="text-lg font-extrabold text-blue-950">0 Orders</span>
+          </div>
+        </div>
+        <!-- Outfits -->
+        <div class="bg-white border border-blue-50 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 11m8 4V4m0 11l-8-4"/></svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Active Inventory</span>
+            <span id="stat-outfits" class="text-lg font-extrabold text-blue-950">0 Outfits</span>
+          </div>
+        </div>
+        <!-- Low Stock -->
+        <div class="bg-white border border-blue-50 rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <div class="p-3 bg-red-50 text-red-500 rounded-xl">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Critical Low Stock</span>
+            <span id="stat-lowstock" class="text-lg font-extrabold text-red-600">0 Items</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Notifications and Recent Orders -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Live Alert Notifications -->
+        <div class="bg-white border border-blue-50 rounded-2xl p-5 shadow-sm lg:col-span-1 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-bold text-sm text-blue-950 uppercase tracking-widest flex items-center gap-1.5 display-font">
+                <svg class="h-4.5 w-4.5 text-blue-600 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span>Live Alert Notifications</span>
+              </h3>
+              <button id="btn-clear-alerts" class="text-[10px] font-bold text-red-500 hover:text-red-700 bg-red-50 px-2 py-0.5 rounded-md transition-colors hidden">
+                Dismiss All
+              </button>
+            </div>
+
+            <!-- Notifications Feed Container -->
+            <div id="alerts-container" class="space-y-3 max-h-[300px] overflow-y-auto pr-1 text-xs text-slate-500">
+              <div class="py-8 text-center">No active alerts. All operations silent and green.</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-xl text-[10px] text-gray-500 border border-slate-100">
+            <span class="font-bold text-gray-700 block">Pro Stylist Hint:</span>
+            Add traditional clothing options to maximize recommended fits for the festive season.
+          </div>
+        </div>
+
+        <!-- Incoming Orders Feed -->
+        <div class="bg-white border border-blue-50 rounded-2xl p-5 shadow-sm lg:col-span-2 space-y-4">
+          <h3 class="font-bold text-sm text-blue-950 uppercase tracking-widest display-font">
+            Recent Incoming Orders
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-blue-50 text-gray-400 uppercase tracking-widest text-[10px] font-bold">
+                  <th class="py-2">Order ID</th>
+                  <th>Customer</th>
+                  <th>Quantity</th>
+                  <th>Nepal Shipping</th>
+                  <th>Total (COD)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-table-body" class="divide-y divide-blue-50/50">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-gray-400">Waiting for customers to place orders...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: UPLOAD OUTFIT -->
+    <section id="section-upload" class="hidden bg-white border border-blue-50 rounded-3xl p-6 md:p-8 shadow-sm max-w-3xl mx-auto">
+      <div class="flex items-center gap-3 border-b border-blue-50 pb-4 mb-6">
+        <div class="bg-blue-600 text-white p-2 rounded-xl shadow shadow-blue-100">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-blue-950 display-font">Upload New Luxury Outfit</h3>
+          <p class="text-xs text-gray-500">Inject styling sets directly into live AI models and inventory catalog</p>
+        </div>
+      </div>
+
+      <form id="upload-form" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Outfit Name *</label>
+            <input type="text" id="form-name" required placeholder="e.g. Classic Linen Shirt - Ocean Blue" class="w-full px-4 py-2.5 border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Category *</label>
+              <select id="form-category" class="w-full px-3 py-2.5 bg-white border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950">
+                <option value="Shirts">Shirts</option>
+                <option value="Pants">Pants</option>
+                <option value="Dresses">Dresses</option>
+                <option value="Jackets">Jackets</option>
+                <option value="Suits">Suits</option>
+                <option value="Activewear">Activewear</option>
+                <option value="Traditional">Traditional</option>
+                <option value="Other">Other Category</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Outfit Style *</label>
+              <select id="form-style" class="w-full px-3 py-2.5 bg-white border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950">
+                <option value="Casual">Casual</option>
+                <option value="Formal">Formal</option>
+                <option value="Minimalist">Minimalist</option>
+                <option value="Traditional">Traditional</option>
+                <option value="Sporty">Sporty</option>
+                <option value="Streetwear">Streetwear</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Description</label>
+          <textarea id="form-desc" rows="3" placeholder="Give details about materials, feel, styling, washing recommendations..." class="w-full px-4 py-2.5 border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Price (Rs.) *</label>
+            <input type="number" id="form-price" required placeholder="e.g. 2400" class="w-full px-4 py-2.5 border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Opening Inventory *</label>
+            <input type="number" id="form-inventory" required placeholder="e.g. 15" class="w-full px-4 py-2.5 border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950">
+          </div>
+
+          <div class="col-span-2">
+            <label class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-1.5">Colors (Comma separated)</label>
+            <input type="text" id="form-colors" placeholder="Sky Blue, White, Arctic White" value="Blue, White" class="w-full px-4 py-2.5 border border-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl text-sm text-blue-950">
+          </div>
+        </div>
+
+        <!-- Sizes list checks -->
+        <div>
+          <span class="block text-xs font-bold text-blue-900 uppercase tracking-wider mb-2">Available Sizes *</span>
+          <div class="flex flex-wrap gap-2" id="sizes-selector-container">
+            <!-- Programmatically injected sizes buttons -->
+          </div>
+        </div>
+
+        <!-- Image Uploader -->
+        <div class="border-2 border-dashed border-blue-100 rounded-2xl p-6 bg-slate-50/50 flex flex-col items-center justify-center text-center space-y-3">
+          <div id="image-upload-preview" class="hidden space-y-2">
+            <img id="form-preview-img" src="" alt="Preview" class="w-32 h-40 object-cover rounded-xl mx-auto shadow-sm border border-white">
+            <p class="text-xs text-green-600 font-semibold flex items-center justify-center gap-1">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Uploaded to ImgBB CDN</span>
+            </p>
+            <button type="button" onclick="resetFormImage()" class="text-[10px] font-bold text-red-500 hover:underline">Change Image</button>
+          </div>
+          
+          <div id="image-upload-placeholder" class="space-y-3 flex flex-col items-center">
+            <div class="p-3 bg-white text-blue-600 rounded-full border border-blue-50 shadow-sm">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-blue-900 block">Click to upload outfit picture</span>
+              <span class="text-[10px] text-gray-400 block mt-1">Direct upload via ImgBB secure cloud API</span>
+            </div>
+            <input type="file" accept="image/*" id="outfit-image-uploader" class="hidden" onchange="uploadImage(event)">
+            <label for="outfit-image-uploader" id="uploader-btn-label" class="cursor-pointer bg-white hover:bg-slate-50 px-4 py-2 border border-blue-100 rounded-lg text-xs font-semibold text-blue-700 transition-colors shadow-xs">
+              Browse Files
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-submit-outfit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 11m8 4V4m0 11l-8-4"/></svg>
+          <span id="submit-btn-text">Register Outfit to Siddique Clothes</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- TAB 3: INVENTORY CATALOG -->
+    <section id="section-inventory" class="hidden bg-white border border-blue-50 rounded-3xl p-6 shadow-sm">
+      <h3 class="font-bold text-sm text-blue-950 uppercase tracking-widest mb-4 display-font">
+        Live Inventory Catalog
+      </h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left">
+          <thead>
+            <tr class="border-b border-blue-50 text-gray-400 uppercase tracking-widest text-[10px] font-bold">
+              <th class="py-2.5 pl-3">Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Pricing</th>
+              <th>Real-Time Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body" class="divide-y divide-blue-50/50">
+            <tr>
+              <td colspan="6" class="py-8 text-center text-gray-400">Loading catalog from database...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: ORDERS VERIFICATION & FULFILLMENT -->
+    <section id="section-orders" class="hidden bg-white border border-blue-50 rounded-3xl p-6 shadow-sm space-y-6">
+      <h3 class="font-bold text-sm text-blue-950 uppercase tracking-widest display-font">
+        Order Verification & Fulfillment Desk
+      </h3>
+      <div id="orders-list" class="space-y-4">
+        <div class="py-12 text-center text-gray-400">Loading customer order books...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIREBASE SCRIPTS SETUP -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    // Matching exact database credentials
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMtP7EHhz8GWkcHaMnbSzqocxRq2HhzdE",
+      authDomain: "admin-79e1b.firebaseapp.com",
+      databaseURL: "https://admin-79e1b-default-rtdb.firebaseio.com",
+      projectId: "admin-79e1b",
+      storageBucket: "admin-79e1b.firebasestorage.app",
+      messagingSenderId: "272913157795",
+      appId: "1:272913157795:web:84feaa248796909c17f916"
+    };
+
+    // Init App & RTDB
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // Global Stores
+    let outfits = [];
+    let orders = [];
+    let notifications = [];
+    let selectedSizes = ["M", "L"];
+    let uploadedImageUrl = "";
+
+    const allSizesList = ["S", "M", "L", "XL", "XXL", "30", "32", "34", "36"];
+
+    // Initialize sizes selector buttons
+    const sizesContainer = document.getElementById("sizes-selector-container");
+    allSizesList.forEach(size => {
+      const isSelected = selectedSizes.includes(size);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = `size-btn-${size}`;
+      btn.className = `px-3.5 py-1.5 rounded-lg border text-xs font-bold transition-all ${
+        isSelected ? 'bg-blue-600 border-blue-600 text-white shadow-sm' : 'bg-white border-blue-100 text-blue-900 hover:border-blue-300'
+      }`;
+      btn.innerText = size;
+      btn.onclick = () => toggleSizeSelection(size);
+      sizesContainer.appendChild(btn);
+    });
+
+    function toggleSizeSelection(size) {
+      if (selectedSizes.includes(size)) {
+        selectedSizes = selectedSizes.filter(s => s !== size);
+      } else {
+        selectedSizes.push(size);
+      }
+      // Re-apply classes
+      allSizesList.forEach(sz => {
+        const btn = document.getElementById(`size-btn-${sz}`);
+        if (selectedSizes.includes(sz)) {
+          btn.className = "px-3.5 py-1.5 rounded-lg border text-xs font-bold transition-all bg-blue-600 border-blue-600 text-white shadow-sm";
+        } else {
+          btn.className = "px-3.5 py-1.5 rounded-lg border text-xs font-bold transition-all bg-white border-blue-100 text-blue-900 hover:border-blue-300";
+        }
+      });
+    }
+
+    // Tab switcher logic
+    window.switchTab = function(tabName) {
+      const tabs = ['dashboard', 'upload', 'inventory', 'orders'];
+      tabs.forEach(t => {
+        const sect = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          sect.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 bg-white text-blue-600 shadow-sm whitespace-nowrap flex-1 md:flex-none";
+        } else {
+          sect.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 text-blue-900/60 hover:text-blue-600 whitespace-nowrap flex-1 md:flex-none";
+        }
+      });
+    }
+
+    // Image Upload helper
+    window.uploadImage = async function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const label = document.getElementById("uploader-btn-label");
+      label.innerText = "Uploading to CDN...";
+      label.style.opacity = "0.5";
+
+      try {
+        const formData = new FormData();
+        formData.append("image", file);
+
+        const response = await fetch("https://api.imgbb.com/1/upload?key=b5a1d9528f7997fb65df0f51603f41b9", {
+          method: "POST",
+          body: formData
+        });
+
+        const result = await response.json();
+        if (result.success && result.data && result.data.url) {
+          uploadedImageUrl = result.data.url;
+          document.getElementById("form-preview-img").src = uploadedImageUrl;
+          document.getElementById("image-upload-preview").classList.remove("hidden");
+          document.getElementById("image-upload-placeholder").classList.add("hidden");
+        } else {
+          throw new Error("ImgBB API upload failure");
+        }
+      } catch (err) {
+        alert("Image upload failed. Try another picture: " + err.message);
+      } finally {
+        label.innerText = "Browse Files";
+        label.style.opacity = "1";
+      }
+    }
+
+    window.resetFormImage = function() {
+      uploadedImageUrl = "";
+      document.getElementById("image-upload-preview").classList.add("hidden");
+      document.getElementById("image-upload-placeholder").classList.remove("hidden");
+      document.getElementById("outfit-image-uploader").value = "";
+    }
+
+    // Add Outfit form submit
+    document.getElementById("upload-form").onsubmit = async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById("form-name").value;
+      const description = document.getElementById("form-desc").value;
+      const category = document.getElementById("form-category").value;
+      const style = document.getElementById("form-style").value;
+      const price = Number(document.getElementById("form-price").value);
+      const inventory = Number(document.getElementById("form-inventory").value);
+      const colorsInput = document.getElementById("form-colors").value;
+
+      if (!name || !price || !inventory || !uploadedImageUrl) {
+        alert("Please provide the outfit details and verify that the image uploaded successfully!");
+        return;
+      }
+
+      const colors = colorsInput.split(",").map(c => c.trim()).filter(Boolean);
+      const outfitRef = push(ref(database, "outfits"));
+
+      const outfitData = {
+        id: outfitRef.key,
+        name,
+        description,
+        category,
+        style,
+        price,
+        inventory,
+        colors,
+        sizes: selectedSizes,
+        createdAt: Date.now()
+      };
+
+      const btnText = document.getElementById("submit-btn-text");
+      btnText.innerText = "Saving in Database...";
+
+      try {
+        await set(outfitRef, outfitData);
+        alert("Outfit successfully registered in live Siddique Clothes databases!");
+        // Reset fields
+        document.getElementById("form-name").value = "";
+        document.getElementById("form-desc").value = "";
+        document.getElementById("form-price").value = "";
+        document.getElementById("form-inventory").value = "";
+        document.getElementById("form-colors").value = "Blue, White";
+        resetFormImage();
+        switchTab("inventory");
+      } catch (err) {
+        alert("Database error: " + err.message);
+      } finally {
+        btnText.innerText = "Register Outfit to Siddique Clothes";
+      }
+    }
+
+    // Inline edit and deletion helpers
+    window.startInlineEdit = function(itemId, oldPrice, oldStock) {
+      const priceContainer = document.getElementById(`price-val-${itemId}`);
+      const stockContainer = document.getElementById(`stock-val-${itemId}`);
+      const actionContainer = document.getElementById(`actions-container-${itemId}`);
+
+      priceContainer.innerHTML = `<input type="number" id="edit-price-${itemId}" value="${oldPrice}" class="w-16 px-1.5 py-1 border border-blue-300 rounded focus:outline-none">`;
+      stockContainer.innerHTML = `<input type="number" id="edit-stock-${itemId}" value="${oldStock}" class="w-14 px-1.5 py-1 border border-blue-300 rounded focus:outline-none">`;
+      actionContainer.innerHTML = `
+        <button onclick="saveInlineEdit('${itemId}')" class="bg-green-500 hover:bg-green-600 text-white px-2.5 py-1 rounded text-[10px] font-bold">Save</button>
+        <button onclick="cancelInlineEdit('${itemId}', ${oldPrice}, ${oldStock})" class="text-gray-400 hover:text-gray-600 text-[10px]">Cancel</button>
+      `;
+    }
+
+    window.cancelInlineEdit = function(itemId, price, stock) {
+      renderInventoryTable();
+    }
+
+    window.saveInlineEdit = async function(itemId) {
+      const newPrice = Number(document.getElementById(`edit-price-${itemId}`).value);
+      const newStock = Number(document.getElementById(`edit-stock-${itemId}`).value);
+
+      if (isNaN(newPrice) || isNaN(newStock)) return;
+
+      try {
+        await update(ref(database, `outfits/${itemId}`), {
+          price: newPrice,
+          inventory: newStock
+        });
+      } catch (err) {
+        alert("Failed to update: " + err.message);
+      }
+    }
+
+    window.deleteItem = async function(itemId) {
+      if (confirm("Are you sure you want to delete this outfit from the inventory?")) {
+        try {
+          await remove(ref(database, `outfits/${itemId}`));
+        } catch (err) {
+          alert("Deletion failed: " + err.message);
+        }
+      }
+    }
+
+    window.updateOrderStatus = async function(orderId, newStatus) {
+      try {
+        await update(ref(database, `orders/${orderId}`), {
+          status: newStatus
+        });
+      } catch (err) {
+        alert("Status update failed: " + err.message);
+      }
+    }
+
+    window.clearNotifications = async function() {
+      try {
+        await remove(ref(database, "notifications"));
+      } catch (err) {
+        alert("Clear alert failure: " + err.message);
+      }
+    }
+
+    document.getElementById("btn-clear-alerts").onclick = clearNotifications;
+
+    // Listeners and Data sync
+    // 1. Outfits sync
+    onValue(ref(database, "outfits"), (snapshot) => {
+      outfits = [];
+      if (snapshot.exists()) {
+        const val = snapshot.val();
+        Object.keys(val).forEach(key => {
+          outfits.push(val[key]);
+        });
+      }
+      renderInventoryTable();
+      calculateMetrics();
+    });
+
+    // 2. Orders sync
+    onValue(ref(database, "orders"), (snapshot) => {
+      orders = [];
+      if (snapshot.exists()) {
+        const val = snapshot.val();
+        Object.keys(val).forEach(key => {
+          orders.push(val[key]);
+        });
+        orders.sort((a,b) => b.createdAt - a.createdAt);
+      }
+      renderRecentOrdersTable();
+      renderFulfillmentList();
+      calculateMetrics();
+    });
+
+    // 3. Notifications sync
+    onValue(ref(database, "notifications"), (snapshot) => {
+      notifications = [];
+      if (snapshot.exists()) {
+        const val = snapshot.val();
+        Object.keys(val).forEach(key => {
+          notifications.push(val[key]);
+        });
+        notifications.sort((a,b) => b.createdAt - a.createdAt);
+      }
+      renderNotifications();
+    });
+
+    // Metrics Calculator
+    function calculateMetrics() {
+      const activeRevenue = orders
+        .filter(o => o.status !== "cancelled")
+        .reduce((sum, o) => sum + o.totalAmount, 0);
+
+      const criticalStockCount = outfits.filter(o => o.inventory < 5).length;
+
+      document.getElementById("stat-revenue").innerText = `Rs. ${activeRevenue.toLocaleString()}`;
+      document.getElementById("stat-orders").innerText = `${orders.length} Orders`;
+      document.getElementById("stat-outfits").innerText = `${outfits.length} Outfits`;
+      document.getElementById("stat-lowstock").innerText = `${criticalStockCount} Items`;
+    }
+
+    // Render tables
+    function renderInventoryTable() {
+      const container = document.getElementById("inventory-table-body");
+      if (outfits.length === 0) {
+        container.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-400">Empty catalog. Register outfits using the upload section.</td></tr>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      outfits.forEach(item => {
+        const isLow = item.inventory < 5;
+        const row = document.createElement("tr");
+        row.className = "hover:bg-slate-50/40 transition-colors border-b border-slate-100";
+        row.innerHTML = `
+          <td class="py-3 pl-3">
+            <img src="${item.imageUrl}" alt="${item.name}" class="w-10 h-12 object-cover rounded border bg-white" referrerPolicy="no-referrer">
+          </td>
+          <td>
+            <p class="font-bold text-blue-950">${item.name}</p>
+            <span class="text-[10px] text-gray-400 block">Style: ${item.style}</span>
+          </td>
+          <td>
+            <span class="bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded border border-blue-100">${item.category}</span>
+          </td>
+          <td id="price-val-${item.id}">
+            <span class="font-semibold text-blue-950">Rs. ${item.price.toLocaleString()}</span>
+          </td>
+          <td id="stock-val-${item.id}">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold ${isLow ? 'text-red-500' : 'text-gray-700'}">${item.inventory}</span>
+              ${isLow ? `<span class="text-[9px] bg-red-50 border border-red-100 text-red-500 px-1 rounded font-semibold">${item.inventory === 0 ? 'OUT OF STOCK' : 'LOW STOCK'}</span>` : ''}
+            </div>
+          </td>
+          <td>
+            <div class="flex items-center gap-2" id="actions-container-${item.id}">
+              <button onclick="startInlineEdit('${item.id}', ${item.price}, ${item.inventory})" class="text-blue-500 hover:text-blue-700 p-1 bg-blue-50 rounded">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
+              <button onclick="deleteItem('${item.id}')" class="text-red-400 hover:text-red-600 p-1 bg-red-50 rounded">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+          </td>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderRecentOrdersTable() {
+      const container = document.getElementById("recent-orders-table-body");
+      const recent = orders.slice(0, 5);
+      
+      if (recent.length === 0) {
+        container.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-400">Waiting for customers to place orders...</td></tr>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      recent.forEach(order => {
+        const itemsCount = order.items ? order.items.reduce((sum, i) => sum + i.quantity, 0) : 0;
+        const row = document.createElement("tr");
+        row.className = "hover:bg-slate-50/40 transition-colors border-b border-slate-100";
+        row.innerHTML = `
+          <td class="py-3 font-mono font-bold text-blue-900">#${order.id.slice(0, 8)}</td>
+          <td>
+            <p class="font-bold text-blue-950">${order.customerName}</p>
+            <span class="text-[10px] text-gray-400 block">${order.phone}</span>
+          </td>
+          <td>${itemsCount} items</td>
+          <td class="max-w-[150px] truncate">${order.district}, ${order.tole}</td>
+          <td class="font-bold text-blue-600">Rs. ${order.totalAmount.toLocaleString()}</td>
+          <td>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+              order.status === 'delivered' ? 'bg-green-50 text-green-600' :
+              order.status === 'shipped' ? 'bg-blue-50 text-blue-600' :
+              order.status === 'cancelled' ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600'
+            }">${order.status}</span>
+          </td>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function renderFulfillmentList() {
+      const container = document.getElementById("orders-list");
+      if (orders.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-gray-400">No orders have been submitted to date.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      orders.forEach(order => {
+        const itemsMarkup = order.items.map(it => `
+          <div class="flex justify-between items-center text-xs text-blue-950">
+            <span>${it.name} (Size: ${it.selectedSize}, Color: ${it.selectedColor}) <strong class="text-blue-600">x${it.quantity}</strong></span>
+            <span class="font-semibold">Rs. ${(it.price * it.quantity).toLocaleString()}</span>
+          </div>
+        `).join('');
+
+        const card = document.createElement("div");
+        card.className = "border border-blue-50 rounded-2xl p-4 md:p-5 hover:border-blue-100 transition-colors flex flex-col md:flex-row gap-5 justify-between bg-white";
+        card.innerHTML = `
+          <div class="space-y-3 flex-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-xs font-mono font-bold text-blue-900 bg-blue-50 px-2 py-0.5 rounded">Order ID: #${order.id}</span>
+              <span class="text-[10px] text-gray-400">${new Date(order.createdAt).toLocaleString()}</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Customer Details</span>
+                <p class="font-bold text-blue-950 mt-0.5">${order.customerName}</p>
+                <p class="text-gray-600">${order.phone} | ${order.email}</p>
+              </div>
+
+              <div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Nepalese Shipping Location</span>
+                <p class="text-blue-950 mt-0.5">
+                  District: <span class="font-bold">${order.district}</span>, Ward: <span class="font-bold">${order.ward}</span>, Tole: <span class="font-bold">${order.tole}</span>
+                </p>
+                ${order.coordinates ? `<p class="text-[10px] text-gray-400">Lat: ${order.coordinates.lat}, Lng: ${order.coordinates.lng}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1.5">Purchase Breakdown</span>
+              <div class="space-y-1.5">${itemsMarkup}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between items-end gap-3 md:w-48 border-t md:border-t-0 md:border-l border-blue-50 pt-3 md:pt-0 md:pl-4">
+            <div class="text-right w-full md:w-auto">
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Cash on Delivery Total</span>
+              <span class="text-base font-extrabold text-blue-600">Rs. ${order.totalAmount.toLocaleString()}</span>
+            </div>
+
+            <div class="w-full">
+              <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 text-right md:text-left">Fulfillment Status</label>
+              <select onchange="updateOrderStatus('${order.id}', this.value)" class="w-full px-2 py-1.5 bg-white border border-blue-100 rounded-lg text-xs text-blue-950 font-semibold focus:outline-none focus:ring-1 focus:ring-blue-500">
+                <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending Verification</option>
+                <option value="confirmed" ${order.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+              </select>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderNotifications() {
+      const container = document.getElementById("alerts-container");
+      const clearBtn = document.getElementById("btn-clear-alerts");
+
+      if (notifications.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center">No active alerts. All operations silent and green.</div>`;
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      container.innerHTML = "";
+      notifications.forEach(notif => {
+        const div = document.createElement("div");
+        const isNewOrder = notif.type === "new_order";
+        div.className = `p-3 rounded-xl border text-xs flex gap-2.5 items-start transition-all ${
+          isNewOrder ? 'bg-blue-50/50 border-blue-100 text-blue-950' : 'bg-amber-50/50 border-amber-100 text-amber-950'
+        }`;
+        div.innerHTML = `
+          <div class="flex-shrink-0 mt-0.5">
+            ${isNewOrder ? 
+              `<svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>` : 
+              `<svg class="h-4 w-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`
+            }
+          </div>
+          <div>
+            <p class="font-semibold leading-relaxed">${notif.message}</p>
+            <span class="text-[9px] text-gray-400 block mt-1 font-mono">${new Date(notif.createdAt).toLocaleTimeString()}</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+  </script>
+</body>
+</html>
